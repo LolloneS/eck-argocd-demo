@@ -9,5 +9,5 @@ until kubectl --context=kind-data-plane get pods -l kibana.k8s.elastic.co/name=q
   echo "⏳ Kibana pod is not ready yet. Waiting..."
   sleep 2
 done
-echo "🚀 Setting up port forwarding to Kibana at http://localhost:5601"
+echo "🚀 Setting up port forwarding to Kibana at https://localhost:5601"
 kubectl --context=kind-data-plane port-forward svc/quickstart-kb-http -n elastic-system 5601:5601 > /dev/null 2>&1 &
